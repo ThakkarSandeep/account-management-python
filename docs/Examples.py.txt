@@ -1,0 +1,67 @@
+import Category
+import Tenant
+import Transaction
+
+
+print('Hello Expense Management SAAS!')
+
+#variable
+name = 'Sandy'
+print('Hello ' + name + '!')
+
+#Arrays
+users = ["Sandy", "John", "Doe"]
+print(users[0]) #Sandy
+
+#Associative Arrays
+user = {
+    "name": "Sandy",
+    "age": 30,
+    "email": "sandy@test.com",
+}
+print(user["name"]) #Sandy
+
+#Functions
+def greet_user(name):
+    print('From Func: Hello ' + name + '!')
+
+greet_user("Sandy") #Hello Sandy!
+
+#Classes
+class Profile:
+
+    def __init__(self, name, age, email):
+        self.name = name
+        self.age = age
+        self.email = email
+
+    def greet(self):
+        print('From Class: Hello ' + self.name + '!')    
+
+
+
+user1 = Profile("Sandy", 30, "thakkarsandeep8@gmail.com")
+print(user1.name) #Sandy    
+user1.greet() #From Class: Hello Sandy!
+
+tenant1 = Tenant.Tenant("John", "john@test.com")
+
+print(tenant1.name) #John
+
+
+Category1 = Category.Category("Food")
+print(Category1.name) #Food
+
+Transaction1 = Transaction.Transaction(1, 101, 50.0, "debit", "Grocery shopping", "2023-10-01 10:00:00")
+print(Transaction1.description) #Grocery shopping
+
+
+#add multi or list to transaciton
+transactions = [
+    Transaction.Transaction(1, 101, 50.0, "debit", "Grocery shopping", "2023-10-01 10:00:00"),
+    Transaction.Transaction(2, 102, 100.0, "credit", "Salary", "2023-10-01 10:00:00"),
+    Transaction.Transaction(3, 103, 20.0, "debit", "Movie ticket", "2023-10-01 10:00:00"),
+]
+print(transactions[0].description) #Grocery shopping#loop      
+for transaction in transactions:
+    print(transaction.description)
