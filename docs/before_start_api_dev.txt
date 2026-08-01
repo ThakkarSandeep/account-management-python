@@ -2,7 +2,7 @@ Build the app while learning Python.
 
 My recommendation
 
-Since you already have a working Filament mindset:
+Since you already have a working Filament mindset: cccc
 
 Phase 1 (2-3 weeks)
 
