@@ -1,0 +1,16 @@
+# A SaaS-based account and expense management platform built with Python. 
+# Track daily income and expenses, manage categories and accounts, monitor cash flow, generate reports, 
+# and manage personal or business finances through a simple and secure dashboard.
+
+# Data Dictionary
+users table
+id, tenant_id, name, email, phone, verified_at, created_by_id, created_at, updated_at
+
+categories
+id, tenant_id, category, created_by_id, create_at,updated_at
+
+transactions
+id, tenant_id, user_id, category_id, type, amount, added_by_id, transaction_date, created_at,updated_at
+
+
+
