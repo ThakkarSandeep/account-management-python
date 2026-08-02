@@ -1,46 +1,49 @@
 # Account Management SaaS
 
-A multi-tenant SaaS-based Account Management and Expense Tracking platform built with FastAPI, SQLAlchemy, Alembic, and PostgreSQL.
+A Multi-Tenant SaaS-based Account Management and Expense Tracking platform built with FastAPI, SQLAlchemy, Alembic, PostgreSQL, and JWT Authentication.
 
-This application helps individuals, freelancers, small businesses, and organizations manage daily income, expenses, categories, accounts, cash flow, and financial reports through a secure API-driven architecture.
+This platform helps individuals, freelancers, startups, and businesses manage financial records, income, expenses, categories, accounts, and reports in a secure and scalable architecture.
 
 ---
 
-## Features
+# Project Status
 
-### Current Features
+## Completed Features
 
 - Multi-Tenant Architecture
-- Tenant Management
-- User Management
+- Tenant Management API
+- User Management API
+- JWT Authentication
+- Password Hashing (bcrypt)
+- Protected APIs
+- Current Logged-In User Endpoint (`/users/me`)
 - PostgreSQL Database
 - SQLAlchemy ORM
-- Alembic Database Migrations
-- Swagger API Documentation
-- FastAPI Backend
+- Alembic Migrations
+- Swagger Documentation
+- OpenAPI Documentation
 
-### Upcoming Features
+## Upcoming Features
 
-- JWT Authentication
-- Role & Permission Management
-- Categories Management
-- Accounts Management
-- Income Tracking
-- Expense Tracking
-- Cash Flow Reports
+- Categories Module
+- Accounts Module
+- Transactions Module
 - Dashboard Analytics
-- File Attachments
-- Email Notifications
+- Reports
+- Role & Permission System
+- Email Verification
+- Password Reset
+- Refresh Tokens
 - Subscription Plans
 - Audit Logs
-- REST API
-- Mobile App Support
+- Docker Support
+- AWS Deployment
 
 ---
 
-## Tech Stack
+# Technology Stack
 
-### Backend
+## Backend
 
 - Python 3.13+
 - FastAPI
@@ -48,18 +51,21 @@ This application helps individuals, freelancers, small businesses, and organizat
 - Alembic
 - Pydantic
 - PostgreSQL
+- JWT Authentication
+- Passlib (bcrypt)
 
-### Development Tools
+## Development Tools
 
-- Uvicorn
-- pgAdmin
 - VS Code
+- pgAdmin 4
 - Git
 - GitHub
+- Postman
+- Swagger UI
 
 ---
 
-## Project Structure
+# Project Structure
 
 ```text
 account-management-python/
@@ -71,16 +77,22 @@ account-management-python/
 ├── app/
 │   │
 │   ├── api/
+│   │   ├── deps.py
+│   │   │
 │   │   └── v1/
-│   │       └── users.py
+│   │       ├── auth.py
+│   │       ├── tenant.py
+│   │       └── user.py
 │   │
 │   ├── core/
-│   │   └── config.py
+│   │   ├── config.py
+│   │   └── security.py
 │   │
 │   ├── db/
-│   │   ├── base.py
 │   │   ├── database.py
-│   │   └── session.py
+│   │   ├── session.py
+│   │   ├── base.py
+│   │   └── base_class.py
 │   │
 │   ├── models/
 │   │   ├── tenant.py
@@ -88,6 +100,8 @@ account-management-python/
 │   │   └── __init__.py
 │   │
 │   ├── schemas/
+│   │   ├── auth.py
+│   │   ├── tenant.py
 │   │   └── user.py
 │   │
 │   └── main.py
@@ -95,17 +109,18 @@ account-management-python/
 ├── .env
 ├── alembic.ini
 ├── requirements.txt
-└── README.md
+├── README.md
+└── .gitignore
 ```
 
 ---
 
-## Database Schema
+# Database Schema
 
-### Tenants
+## Tenants Table
 
-| Field | Type |
-|---------|---------|
+| Column | Type |
+|----------|----------|
 | id | Integer |
 | name | String |
 | status | String |
@@ -114,78 +129,128 @@ account-management-python/
 
 ---
 
-### Users
+## Users Table
 
-| Field | Type |
-|---------|---------|
+| Column | Type |
+|----------|----------|
 | id | Integer |
 | tenant_id | Integer |
 | name | String |
 | email | String |
 | phone | String |
-| password | String |
+| password_hash | String |
 | verified_at | DateTime |
 
 ---
 
-## Relationships
+# Database Relationships
 
-### Tenant
-
-```python
-Tenant -> hasMany(User)
-```
-
-### User
+## Tenant → Users
 
 ```python
-User -> belongsTo(Tenant)
+Tenant.users
 ```
 
-Laravel Equivalent:
+One Tenant can have multiple Users.
+
+## User → Tenant
+
+```python
+User.tenant
+```
+
+Each User belongs to one Tenant.
+
+### Laravel Equivalent
 
 ```php
 Tenant::hasMany(User::class);
+
 User::belongsTo(Tenant::class);
 ```
 
 ---
 
-## Installation
+# Authentication Flow
 
-### Clone Repository
+```text
+User Login
+     │
+     ▼
+POST /auth/login
+     │
+     ▼
+Verify Password
+     │
+     ▼
+Generate JWT Token
+     │
+     ▼
+Return Access Token
+     │
+     ▼
+Swagger Authorize
+     │
+     ▼
+Protected APIs
+```
+
+---
+
+# API Endpoints
+
+## Authentication
+
+| Method | Endpoint |
+|----------|----------|
+| POST | /auth/login |
+
+---
+
+## Tenants
+
+| Method | Endpoint |
+|----------|----------|
+| GET | /tenants |
+| POST | /tenants |
+
+---
+
+## Users
+
+| Method | Endpoint |
+|----------|----------|
+| GET | /users |
+| POST | /users |
+| GET | /users/me |
+
+---
+
+# Clone Repository
 
 ```bash
-git clone https://github.com/yourusername/account-management-python.git
+git clone https://github.com/YOUR_USERNAME/account-management-python.git
 
 cd account-management-python
 ```
 
-### Create Virtual Environment
+---
 
-Windows
+# Windows Setup
+
+## Create Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-Activate
+## Activate Environment
 
 ```bash
 venv\Scripts\activate
 ```
 
-Mac/Linux
-
-```bash
-python3 -m venv venv
-
-source venv/bin/activate
-```
-
----
-
-## Install Dependencies
+## Install Packages
 
 ```bash
 pip install -r requirements.txt
@@ -193,7 +258,51 @@ pip install -r requirements.txt
 
 ---
 
-## Create PostgreSQL Database
+# Ubuntu / Linux Setup
+
+## Create Virtual Environment
+
+```bash
+python3 -m venv venv
+```
+
+## Activate Environment
+
+```bash
+source venv/bin/activate
+```
+
+## Install Packages
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+# macOS Setup
+
+## Create Virtual Environment
+
+```bash
+python3 -m venv venv
+```
+
+## Activate Environment
+
+```bash
+source venv/bin/activate
+```
+
+## Install Packages
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+# PostgreSQL Setup
 
 ```sql
 CREATE DATABASE account_management;
@@ -201,61 +310,79 @@ CREATE DATABASE account_management;
 
 ---
 
-## Configure Environment
+# Environment Configuration
 
 Create `.env`
 
 ```env
-DATABASE_URL=postgresql://postgres:root@localhost:5432/account_management
+DATABASE_URL=postgresql://postgres:password@localhost:5432/account_management
+
+SECRET_KEY=your_super_secret_key
+
+ALGORITHM=HS256
+
+ACCESS_TOKEN_EXPIRE_MINUTES=60
 ```
 
 ---
 
-## Run Migrations
+# Alembic Commands
 
-Generate Migration
+## Create Migration
 
 ```bash
-alembic revision --autogenerate -m "initial migration"
+alembic revision --autogenerate -m "migration name"
 ```
 
-Apply Migration
+## Apply Migration
 
 ```bash
 alembic upgrade head
 ```
 
-Current Migration
+## Current Version
 
 ```bash
 alembic current
 ```
 
-Migration History
+## Migration History
 
 ```bash
 alembic history
 ```
 
+## Rollback Last Migration
+
+```bash
+alembic downgrade -1
+```
+
 ---
 
-## Start Application
+# Run Application
 
 ```bash
 uvicorn app.main:app --reload
 ```
 
+Server:
+
+```text
+http://127.0.0.1:8000
+```
+
 ---
 
-## API Documentation
+# API Documentation
 
-Swagger UI
+## Swagger UI
 
 ```text
 http://127.0.0.1:8000/docs
 ```
 
-OpenAPI JSON
+## OpenAPI JSON
 
 ```text
 http://127.0.0.1:8000/openapi.json
@@ -263,39 +390,143 @@ http://127.0.0.1:8000/openapi.json
 
 ---
 
-## Useful Commands
+# Swagger Authorization Guide
 
-### Create Migration
+## Step 1 - Create User
 
-```bash
-alembic revision --autogenerate -m "migration name"
+```http
+POST /users
 ```
 
-### Run Migration
+Example Request:
+
+```json
+{
+  "tenant_id": 1,
+  "name": "Sandeep",
+  "email": "sandeep@example.com",
+  "phone": "9999999999",
+  "password": "123456"
+}
+```
+
+---
+
+## Step 2 - Login
+
+```http
+POST /auth/login
+```
+
+Form Data:
+
+```text
+username = sandeep@example.com
+password = 123456
+```
+
+Response:
+
+```json
+{
+  "access_token": "eyJhbGc...",
+  "token_type": "bearer"
+}
+```
+
+---
+
+## Step 3 - Authorize
+
+Click:
+
+```text
+Authorize
+```
+
+Paste:
+
+```text
+Bearer eyJhbGc...
+```
+
+Click:
+
+```text
+Authorize
+```
+
+---
+
+## Step 4 - Access Protected APIs
+
+```http
+GET /users
+```
+
+```http
+GET /users/me
+```
+
+---
+
+# Useful Commands
+
+## Install New Package
+
+```bash
+pip install package_name
+```
+
+Update requirements:
+
+```bash
+pip freeze > requirements.txt
+```
+
+---
+
+## Create Migration
+
+```bash
+alembic revision --autogenerate -m "migration message"
+```
+
+---
+
+## Run Migration
 
 ```bash
 alembic upgrade head
 ```
 
-### Rollback One Version
+---
+
+## Rollback Migration
 
 ```bash
 alembic downgrade -1
 ```
 
-### Show Current Version
+---
 
-```bash
-alembic current
-```
-
-### Show History
+## Show Migration History
 
 ```bash
 alembic history
 ```
 
-### Run Development Server
+---
+
+## Show Current Migration
+
+```bash
+alembic current
+```
+
+---
+
+## Start Development Server
 
 ```bash
 uvicorn app.main:app --reload
@@ -303,13 +534,13 @@ uvicorn app.main:app --reload
 
 ---
 
-## Important Concepts
+# Important Concepts
 
-### FastAPI
+## FastAPI
 
-A modern Python framework for building APIs.
+Modern high-performance Python framework for APIs.
 
-Laravel Equivalent:
+Laravel:
 
 ```php
 Route::get('/users');
@@ -323,11 +554,11 @@ FastAPI:
 
 ---
 
-### SQLAlchemy
+## SQLAlchemy
 
-ORM for Python.
+Python ORM similar to Laravel Eloquent.
 
-Laravel Equivalent:
+Laravel:
 
 ```php
 User::all();
@@ -341,11 +572,11 @@ db.query(User).all()
 
 ---
 
-### Alembic
+## Alembic
 
 Database migration tool.
 
-Laravel Equivalent:
+Laravel:
 
 ```bash
 php artisan migrate
@@ -359,11 +590,11 @@ alembic upgrade head
 
 ---
 
-### Pydantic
+## Pydantic
 
-Data validation and serialization.
+Request validation and serialization.
 
-Laravel Equivalent:
+Laravel:
 
 ```php
 FormRequest
@@ -373,15 +604,35 @@ FastAPI:
 
 ```python
 class UserCreate(BaseModel):
-    name: str
     email: EmailStr
 ```
 
 ---
 
-## Learning Roadmap
+## JWT Authentication
 
-### Phase 1
+JWT stores user identity inside a signed token.
+
+Structure:
+
+```text
+Header
+Payload
+Signature
+```
+
+Used for:
+
+- Login Authentication
+- API Security
+- Mobile Applications
+- Single Page Applications (SPA)
+
+---
+
+# Learning Roadmap
+
+## Phase 1 ✅
 
 - Project Setup
 - PostgreSQL
@@ -390,31 +641,32 @@ class UserCreate(BaseModel):
 - Models
 - Relationships
 
-### Phase 2
+## Phase 2 ✅
 
-- Schemas
 - CRUD APIs
-- Swagger
+- Schemas
+- Swagger Documentation
 
-### Phase 3
+## Phase 3 ✅
 
-- JWT Authentication
 - Password Hashing
-- Protected APIs
+- JWT Authentication
+- Protected Routes
+- Current User Endpoint
 
-### Phase 4
+## Phase 4 🚀
 
-- Categories
-- Accounts
-- Transactions
+- Categories Module
+- Accounts Module
+- Transactions Module
 
-### Phase 5
+## Phase 5
 
 - Dashboard
 - Reports
 - Analytics
 
-### Phase 6
+## Phase 6
 
 - Docker
 - CI/CD
@@ -422,28 +674,61 @@ class UserCreate(BaseModel):
 
 ---
 
-## Target Audience
+# Target Audience
 
 - Personal Finance Users
 - Freelancers
+- Startups
 - Small Businesses
 - Organizations
-- Learning FastAPI Developers
+- Python Learners
+- FastAPI Developers
 
 ---
 
-## License
+# Future SaaS Modules
 
-MIT License
+- Categories
+- Accounts
+- Transactions
+- Expense Tracking
+- Income Tracking
+- Cash Flow Reports
+- Dashboard Analytics
+- File Attachments
+- Email Notifications
+- Subscription Plans
+- Audit Logs
+- Mobile App API
 
 ---
 
-## Author
+# Author
 
-Sandeep Thakkar
+## Sandeep Thakkar
 
-Full Stack Developer
+Senior Full Stack Developer
 
 13+ Years Experience
 
-Laravel | FastAPI | React | Node.js | AWS | PostgreSQL
+### Skills
+
+- Laravel
+- FastAPI
+- React
+- Node.js
+- PostgreSQL
+- AWS
+- AI Automation
+- n8n
+- Zapier
+- Claude AI
+- MCP
+
+---
+
+# License
+
+MIT License
+
+Copyright (c) 2026 Sandeep Thakkar

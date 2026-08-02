@@ -3,6 +3,9 @@ from  fastapi import FastAPI
 from app.api.v1.user import router as users_router
 from app.api.v1.tenant import router as tenants_router
 
+from app.api.v1.auth import router as auth_router
+
+
 
 
 app = FastAPI(
@@ -19,4 +22,7 @@ app.include_router(
 )
 app.include_router(
     tenants_router, prefix="/tenants", tags=["Tenants"]
+)
+app.include_router(
+    auth_router, prefix="/auth", tags=["Auth"]
 )
