@@ -235,3 +235,5 @@ alembic/versions/__pycache__/
 .DS_Store
 Thumbs.db
 
+# my doc
+docs/my
