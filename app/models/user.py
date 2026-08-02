@@ -30,17 +30,22 @@ class User(Base):
         nullable=False
     )
 
-    phone: Mapped[str] = mapped_column(
+    phone: Mapped[str | None] = mapped_column(
         String(20),
         nullable=True
     )
 
-    password: Mapped[str] = mapped_column(
+    # password: Mapped[str] = mapped_column(
+    #     String(255),
+    #     nullable=False
+    # )
+    
+    password_hash: Mapped[str] = mapped_column(
         String(255),
         nullable=False
     )
 
-    verified_at: Mapped[datetime] = mapped_column(
+    verified_at: Mapped[datetime | None] = mapped_column(
         DateTime,
         nullable=True
     )
