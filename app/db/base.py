@@ -1,9 +1,5 @@
-from sqlalchemy.orm import DeclarativeBase
+from app.db.base_class import Base
 
-
-class Base(DeclarativeBase):
-    pass
-
-# import models here for Alembic setup
+# Import all models for Alembic
 from app.models.tenant import Tenant
-from  app.models.user import User
+from app.models.user import User

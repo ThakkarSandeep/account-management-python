@@ -1,4 +1,10 @@
 from  fastapi import FastAPI
+
+from app.api.v1.user import router as users_router
+from app.api.v1.tenant import router as tenants_router
+
+
+
 app = FastAPI(
     title="Account Management SAAS",
     version="1.0.0"
@@ -7,3 +13,10 @@ app = FastAPI(
 @app.get("/")
 def home():
     return {"message": "Welcome to the Account Management SAAS API!"}
+
+app.include_router(
+    users_router, prefix="/users", tags=["Users"]
+)
+app.include_router(
+    tenants_router, prefix="/tenants", tags=["Tenants"]
+)

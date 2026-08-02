@@ -1,10 +1,11 @@
+from __future__ import annotations
+
 from datetime import datetime
 
 from sqlalchemy import String, DateTime, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.db.base import Base
-
+from app.db.base_class import Base
 
 class User(Base):
     __tablename__ = "users"
@@ -43,8 +44,7 @@ class User(Base):
         DateTime,
         nullable=True
     )
-
-    tenant = relationship(
-        "Tenant",
-        back_populates="users"
+    
+    tenant: Mapped["Tenant"] = relationship(
+    back_populates="users"
     )

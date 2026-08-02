@@ -218,5 +218,20 @@ __marimo__/
 .streamlit/secrets.toml
 
 
-# Docs
-./docs/
+# IDE
+.vscode/
+.idea/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Alembic cache
+alembic/__pycache__/
+alembic/versions/__pycache__/
+
+# Mac/Windows
+.DS_Store
+Thumbs.db
+
